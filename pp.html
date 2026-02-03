@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine?</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #ff9a9e, #fecfef, #ffecd2);
+            color: #333;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+        .container {
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+        }
+        .photo {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 20px auto;
+            border: 5px solid #ff6b9d;
+            box-shadow: 0 0 15px rgba(255, 107, 157, 0.5);
+        }
+        .note {
+            font-size: 18px;
+            line-height: 1.6;
+            margin: 20px 0;
+            color: #d63384;
+        }
+        .buttons {
+            margin-top: 30px;
+            position: relative;
+        }
+        button {
+            font-size: 18px;
+            padding: 15px 30px;
+            margin: 10px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .yes {
+            background: #ff6b9d;
+            color: white;
+        }
+        .yes:hover {
+            background: #e0558a;
+            transform: scale(1.05);
+        }
+        .no {
+            background: #ccc;
+            color: #666;
+            position: absolute; /* Allows it to move */
+        }
+        .no:hover {
+            background: #aaa;
+            /* The button will move on hover via JavaScript */
+        }
+        .hearts {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        .heart {
+            position: absolute;
+            color: #ff6b9d;
+            font-size: 20px;
+            animation: float 6s infinite linear;
+        }
+        .love-gif {
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            pointer-events: none;
+            animation: float 8s infinite linear;
+        }
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); }
+            100% { transform: translateY(-100vh) rotate(360deg); }
+        }
+        /* Confetti styles for Yes page */
+        .confetti {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+        .confetti-piece {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: #ff6b9d;
+            animation: fall 3s infinite linear;
+        }
+        @keyframes fall {
+            0% { transform: translateY(-100vh); }
+            100% { transform: translateY(100vh); }
+        }
+    </style>
+</head>
+<body>
+    <div class="hearts" id="hearts"></div>
+    <div class="container">
+        <h1>Hey Bhoomi Will You Be My Valentine?</h1>
+        <img src="https://instagram.fdel27-5.fna.fbcdn.net/v/t1.15752-9/622456638_1404058834549974_5639803635800899515_n.jpg?stp=dst-jpg_e15_tt6&_nc_cat=103&ccb=7-5&_nc_sid=fc17b8&efg=eyJxZV9ncm91cHMiOlsiaWdkX2Jlc3RfZWZmb3J0X2ltYWdlOnRlc3QiXX0%3D&_nc_ohc=-4hNuq8k-vQQ7kNvwEb-KTf&_nc_oc=AdlmmLNKBGb3UGn7g-2tWHyEEvXH12AIyRM4OkOWfhZEBv2KtasOj3qF4w3H8soW0e6JMpxFygHa3r-gP0-amxgn&_nc_zt=23&_nc_ht=instagram.fdel27-5.fna&oh=03_Q7cD4gEQ0cko6eu0ICEgqEV-ByZ2YLAd9bMe3hns3bg44huxUg&oe=69A966F7" alt="My Crush" class="photo">
+        <p class="note">
+            From the moment I first saw you, my heart has been yours. I've loved you from almost three years, and every day, that love grows stronger. You make my world brighter, my days happier, and my dreams fuller. Will you be my Valentine and let me show you just how much you mean to me?. I cant live without you.You are the only one for me.I dont want somenone like you i just want you for lifetime.Please dont say no this time.
+        </p>
+        <div class="buttons">
+            <button class="yes" onclick="sayYes()">Yes</button>
+            <button class="no" id="noButton" onclick="sayNo()">No</button>
+        </div>
+    </div>
+
+    <script>
+        // Floating hearts animation
+        function createHearts() {
+            const heartsContainer = document.getElementById('hearts');
+            for (let i = 0; i < 20; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.innerHTML = '❤️';
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDelay = Math.random() * 6 + 's';
+                heartsContainer.appendChild(heart);
+            }
+        }
+        createHearts();
+
+        // Floating love GIFs
+        function createLoveGifs() {
+            const heartsContainer = document.getElementById('hearts'); // Reuse the same container
+            const gifUrls = [
+                'https://media.giphy.com/media/3o7TKz9bX9v8Z8Z8Z8/giphy.gif', // Heart beating
+                'https://media.giphy.com/media/1h8wU5K7Pf5Z6/giphy.gif', // Kissing hearts
+                'https://media.giphy.com/media/26BRv0ThflsHCqDrG/giphy.gif', // Love explosion
+                'https://media.giphy.com/media/3o7TKz9bX9v8Z8Z8Z8/giphy.gif', // Another heart
+                'https://media.giphy.com/media/1h8wU5K7Pf5Z6/giphy.gif', // More kisses
+                'https://media.giphy.com/media/26BRv0ThflsHCqDrG/giphy.gif', // Love burst
+                'https://media.giphy.com/media/Y4z9olnoVl5QI/giphy.gif', // Floating hearts
+                'https://media.giphy.com/media/3o7TKz9bX9v8Z8Z8Z8/giphy.gif'  // Repeat for variety
+            ];
+            for (let i = 0; i < 8; i++) { // Add 8 GIFs
+                const gif = document.createElement('img');
+                gif.className = 'love-gif';
+                gif.src = gifUrls[i % gifUrls.length]; // Cycle through URLs
+                gif.alt = 'Love GIF';
+                gif.style.left = Math.random() * 100 + '%';
+                gif.style.animationDelay = Math.random() * 8 + 's';
+                heartsContainer.appendChild(gif);
+            }
+        }
+        createLoveGifs();
+
+        // Make the No button "unclickable" by moving it on hover
+        const noButton = document.getElementById('noButton');
+        noButton.addEventListener('mouseover', function() {
+            // Move the button to a random position within the container
+            const container = document.querySelector('.container');
+            const containerRect = container.getBoundingClientRect();
+            const buttonRect = noButton.getBoundingClientRect();
+            
+            let newLeft = Math.random() * (containerRect.width - buttonRect.width);
+            let newTop = Math.random() * (containerRect.height - buttonRect.height - 200); // Avoid overlapping too much with other elements
+            
+            noButton.style.left = newLeft + 'px';
+            noButton.style.top = newTop + 'px';
+        });
+
+        // Yes button: Show congratulations with confetti
+        function sayYes() {
+            document.body.innerHTML = `
+                <div class="confetti" id="confetti"></div>
+                <div class="container">
+                    <h1>Yes! 🎉</h1>
+                    <p>You've made me the happiest person! I can't wait to celebrate with you. ❤️</p>
+                </div>
+            `;
+            // Add confetti
+            const confettiContainer = document.getElementById('confetti');
+            for (let i = 0; i < 50; i++) {
+                const piece = document.createElement('div');
+                piece.className = 'confetti-piece';
+                piece.style.left = Math.random() * 100 + '%';
+                piece.style.animationDelay = Math.random() * 3 + 's';
+                piece.style.background = ['#ff6b9d', '#fecfef', '#ffecd2'][Math.floor(Math.random() * 3)];
+                confettiContainer.appendChild(piece);
+            }
+        }
+
+        // No button: "Teleport" to a random fun site (if she somehow clicks it)
+        function sayNo() {
+            const randomSites = [
+                'https://www.youtube.com/watch?v=dQw4w9WgXcQ', // Rickroll (classic joke)
+                'https://www.random.org/', // Random number generator
+                'https://www.puppies.com/', // Cute puppies
+                'https://www.theuselessweb.com/', // Random useless sites
+                'https://www.boredpanda.com/', // Fun articles
+                'https://www.catgifpage.com/', // Cat gifs
+                'https://www.google.com/search?q=why+you+should+say+yes+to+valentines', // Search suggestion
+                'https://www.netflix.com/', // Streaming site
+                'https://www.reddit.com/r/aww/', // Cute animals on Reddit
+                'https://www.wikipedia.org/wiki/Special:Random' // Random Wikipedia page
+            ];
+            const randomIndex = Math.floor(Math.random() * randomSites.length);
+            window.location.href = randomSites[randomIndex];
+        }
+    </script>
+</body>
+</html>
